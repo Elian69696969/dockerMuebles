@@ -1,0 +1,16 @@
+FROM mcr.microsoft.com/mssql/server:2019-CU18-ubuntu-20.04
+
+ENV ACCEPT_EULA=Y
+ENV SA_PASSWORD=Api@muebles2025
+ENV MSSQL_PID=Express
+
+USER mssql
+
+# Copiamos el SQL y script de inicialización
+COPY db/init.sql /tmp/init.sql
+COPY docker-init.sh /tmp/docker-init.sh
+USER root
+RUN chmod +x /tmp/docker-init.sh
+USER mssql
+
+CMD ["/tmp/docker-init.sh"]
